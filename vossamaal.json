@@ -954,12 +954,12 @@
     "full_entry": "aorjoa(aorau) (v): dra høy innover i løa. Nf. avrjoda. Jmf. «rjóa»."
   },
   {
-    "word": "aorvandlll.",
+    "word": "aorvandlll",
     "pos": "adj",
     "notes": null,
     "definition": "om gard som 1 treng god sommar for å gje mogen avling av åkervokstrar.",
     "examples": [],
-    "full_entry": "aorvandlll. (adj): om gard som 1 treng god sommar for å gje mogen avling av åkervokstrar."
+    "full_entry": "aorvandlll (adj): om gard som 1 treng god sommar for å gje mogen avling av åkervokstrar."
   },
   {
     "word": "aorøra",
@@ -3260,12 +3260,12 @@
     "full_entry": "bolk (m): 1. skiljevegg mellom husdyr. 2. tidsrom, tidarbolk."
   },
   {
-    "word": "bó16",
+    "word": "bóló",
     "pos": "f",
     "notes": null,
     "definition": "(berre b.f.), sjukdom, barnekoppar.",
     "examples": [],
-    "full_entry": "bó16 (f): (berre b.f.), sjukdom, barnekoppar."
+    "full_entry": "bóló (f): (berre b.f.), sjukdom, barnekoppar."
   },
   {
     "word": "borda",
@@ -3446,12 +3446,12 @@
     "full_entry": "braut (f): vinterveg i skogen, snøbrøytt veg."
   },
   {
-    "word": "breiddleitti1",
+    "word": "breiddleittil",
     "pos": "adj",
     "notes": null,
     "definition": "breid i andletet.",
     "examples": [],
-    "full_entry": "breiddleitti1 (adj): breid i andletet."
+    "full_entry": "breiddleittil (adj): breid i andletet."
   },
   {
     "word": "breiemjøl",
@@ -5256,12 +5256,12 @@
     "full_entry": "dravle (m): matrett av innkokt mjølk."
   },
   {
-    "word": "drep.",
+    "word": "drep",
     "pos": "n",
     "notes": null,
     "definition": "husdyr som er drepe av rovdyr, «eg fann eit drep-« drevja, f. røra, rot-i-hop av ymse emne.",
     "examples": [],
-    "full_entry": "drep. (n): husdyr som er drepe av rovdyr, «eg fann eit drep-« drevja, f. røra, rot-i-hop av ymse emne."
+    "full_entry": "drep (n): husdyr som er drepe av rovdyr, «eg fann eit drep-« drevja, f. røra, rot-i-hop av ymse emne."
   },
   {
     "word": "drifta(-a)",
@@ -6572,19 +6572,9 @@
     "word": "fant",
     "pos": "m",
     "notes": null,
-    "definition": "",
+    "definition": "omrekande kar, f. «fenta».",
     "examples": [],
-    "full_entry": "fant (m): "
-  },
-  {
-    "word": "omrekande kar",
-    "pos": "f",
-    "notes": null,
-    "definition": " «fenta».",
-    "examples": [
-      "fenta"
-    ],
-    "full_entry": "omrekande kar (f):  «fenta»."
+    "full_entry": "fant (m): omrekande kar, f. «fenta»."
   },
   {
     "word": "fan tale",
@@ -6985,12 +6975,12 @@
     "full_entry": "fetling (m): utkant av eit skinn, men ogso utkant av eit geografisk område."
   },
   {
-    "word": "fibrelde.",
+    "word": "fibrelde",
     "pos": "n",
     "notes": null,
     "definition": "fivreld.",
     "examples": [],
-    "full_entry": "fibrelde. (n): fivreld."
+    "full_entry": "fibrelde (n): fivreld."
   },
   {
     "word": "fika(-a)",
@@ -7727,12 +7717,12 @@
     "full_entry": "fora (-de) (v): onna, helst om utmarksslått."
   },
   {
-    "word": "forfara seg,",
+    "word": "forfara seg",
     "pos": "ordlag",
     "notes": "tr.på 2 st.",
     "definition": "misrekna seg. forføte, Il. foten, fotdelen på sokk/labb.",
     "examples": [],
-    "full_entry": "forfara seg, (ordlag): misrekna seg. forføte, Il. foten, fotdelen på sokk/labb."
+    "full_entry": "forfara seg (ordlag): misrekna seg. forføte, Il. foten, fotdelen på sokk/labb."
   },
   {
     "word": "forgat",
@@ -8000,12 +7990,12 @@
     "full_entry": "frossbogje (m): frostvar person."
   },
   {
-    "word": "frossbó1",
+    "word": "frossból",
     "pos": "n",
     "notes": null,
     "definition": "flekk med isbrann på engjabø. Nf. frostbol.",
     "examples": [],
-    "full_entry": "frossbó1 (n): flekk med isbrann på engjabø. Nf. frostbol."
+    "full_entry": "frossból (n): flekk med isbrann på engjabø. Nf. frostbol."
   },
   {
     "word": "frostnavar",
@@ -8157,14 +8147,14 @@
     "full_entry": "furu (f): åtferd, «da e nokku løygna furu pao dan kar'n»."
   },
   {
-    "word": "fy gó6 skuld",
+    "word": "fy góó skuld",
     "pos": "ordlag",
     "notes": null,
     "definition": "i god meining, «eg gjor' da fy gó'6 skuld».",
     "examples": [
       "eg gjor' da fy gó'6 skuld"
     ],
-    "full_entry": "fy gó6 skuld (ordlag): i god meining, «eg gjor' da fy gó'6 skuld»."
+    "full_entry": "fy góó skuld (ordlag): i god meining, «eg gjor' da fy gó'6 skuld»."
   },
   {
     "word": "fy da javnaste",
@@ -8536,12 +8526,12 @@
     "full_entry": "gangkle (n): klede til å gå i, i motsetnad til t.d. sengklede."
   },
   {
-    "word": "ganglabba,",
+    "word": "ganglabba",
     "pos": "m",
     "notes": "fl.",
     "definition": "labbar med tjukk, bøtt botn til å gå ute med i turrkulde.",
     "examples": [],
-    "full_entry": "ganglabba, (m): labbar med tjukk, bøtt botn til å gå ute med i turrkulde."
+    "full_entry": "ganglabba (m): labbar med tjukk, bøtt botn til å gå ute med i turrkulde."
   },
   {
     "word": "ganglem",
@@ -9924,12 +9914,12 @@
     "full_entry": "gorrboddl (adj): pungbrokk, fyrekjern helst på gris."
   },
   {
-    "word": "Gorrmaon'n.",
+    "word": "Gorrmaon'n",
     "pos": "m",
     "notes": null,
     "definition": "tidbolken frå midten av okt. til midten av nov.",
     "examples": [],
-    "full_entry": "Gorrmaon'n. (m): tidbolken frå midten av okt. til midten av nov."
+    "full_entry": "Gorrmaon'n (m): tidbolken frå midten av okt. til midten av nov."
   },
   {
     "word": "gorrskjota(-skaut)",
@@ -10431,14 +10421,14 @@
     "full_entry": "grunnslo (f): grunnstokk i gardskvern der lageret (frosken) for akslingen i kvernkallen var festa."
   },
   {
-    "word": "gru.6",
+    "word": "gru.ó",
     "pos": "adj",
     "notes": "dat.eint.",
     "definition": "framo- Gutt (skjeiagittt) verbøygd, «drikka gruo» = liggja på magen og drikka or ei grov.",
     "examples": [
       "drikka gruo"
     ],
-    "full_entry": "gru.6 (adj): framo- Gutt (skjeiagittt) verbøygd, «drikka gruo» = liggja på magen og drikka or ei grov."
+    "full_entry": "gru.ó (adj): framo- Gutt (skjeiagittt) verbøygd, «drikka gruo» = liggja på magen og drikka or ei grov."
   },
   {
     "word": "grupse",
@@ -12654,20 +12644,20 @@
     "full_entry": "inkarstane (adv): einkvar staden."
   },
   {
-    "word": "inkaslags, ub.",
+    "word": "inkaslags, ub",
     "pos": "pron",
     "notes": null,
     "definition": "eitkvart slag, nokon ting.",
     "examples": [],
-    "full_entry": "inkaslags, ub. (pron): eitkvart slag, nokon ting."
+    "full_entry": "inkaslags, ub (pron): eitkvart slag, nokon ting."
   },
   {
-    "word": "inkjevetta, ub.",
+    "word": "inkjevetta, ub",
     "pos": "pron",
     "notes": null,
     "definition": "ting.",
     "examples": [],
-    "full_entry": "inkjevetta, ub. (pron): ting."
+    "full_entry": "inkjevetta, ub (pron): ting."
   },
   {
     "word": "innsel",
@@ -14321,22 +14311,12 @@
     "full_entry": "klure (m): 1. trestykke som svingar på ein tapp og tener som stengsle på ei dør. 2. person som lite duger."
   },
   {
-    "word": "klurku",
+    "word": "klùrkù",
     "pos": "m",
     "notes": null,
-    "definition": "",
+    "definition": "duglaus kar, f. «klùrka».",
     "examples": [],
-    "full_entry": "klurku (m): "
-  },
-  {
-    "word": "duglaus kar",
-    "pos": "f",
-    "notes": null,
-    "definition": " «klurka».",
-    "examples": [
-      "klurka"
-    ],
-    "full_entry": "duglaus kar (f):  «klurka»."
+    "full_entry": "klùrkù (m): duglaus kar, f. «klùrka»."
   },
   {
     "word": "klykkja(-te)",
@@ -15289,12 +15269,12 @@
     "full_entry": "kugla (f): frøhams på nåletre, «granaku.gla, fureku.gla». kukkelura (tr.på 3 st.), V. sitja og tenkja, grunda."
   },
   {
-    "word": "kukl.",
+    "word": "kukl",
     "pos": "n",
     "notes": null,
     "definition": "trolldomskunst/ svartekunst.",
     "examples": [],
-    "full_entry": "kukl. (n): trolldomskunst/ svartekunst."
+    "full_entry": "kukl (n): trolldomskunst/ svartekunst."
   },
   {
     "word": "kuklekona",
@@ -16006,14 +15986,14 @@
     "full_entry": "laottmildu (adj): som har lett for åle."
   },
   {
-    "word": "laottraløye.",
+    "word": "laottraløye",
     "pos": "n",
     "notes": null,
     "definition": "lått og løye, «han vatt berre te laottraløye».",
     "examples": [
       "han vatt berre te laottraløye"
     ],
-    "full_entry": "laottraløye. (n): lått og løye, «han vatt berre te laottraløye»."
+    "full_entry": "laottraløye (n): lått og løye, «han vatt berre te laottraløye»."
   },
   {
     "word": "larkje",
@@ -16086,12 +16066,12 @@
     "full_entry": "laug (f): 1. vaskevatn til dyr. 2. skåldevatn til grisebust."
   },
   {
-    "word": "lauga (-a).",
+    "word": "lauga (-a)",
     "pos": "v",
     "notes": null,
     "definition": "bada.",
     "examples": [],
-    "full_entry": "lauga (-a). (v): bada."
+    "full_entry": "lauga (-a) (v): bada."
   },
   {
     "word": "lauk",
@@ -16860,12 +16840,12 @@
     "full_entry": "ljosahjelm (m): trestong som var hengsla på veggen bak høgsætet og kunne svingast fram, og enden var gjerne forma som ein neve som heldt ljoset. A.L. ljosarak, «rak». sjå Ljaohammar"
   },
   {
-    "word": "ljosdæmdu",
+    "word": "ljosæmdù",
     "pos": "adj",
     "notes": null,
-    "definition": "som",
+    "definition": "som har ljos andletsfarge.",
     "examples": [],
-    "full_entry": "ljosdæmdu (adj): som"
+    "full_entry": "ljosæmdù (adj): som har ljos andletsfarge."
   },
   {
     "word": "ljosleittu",
@@ -17753,12 +17733,12 @@
     "full_entry": "maoga (-a) (v): binda ein krans eller pynta ei stove med heggeblom."
   },
   {
-    "word": "maolfedle.",
+    "word": "maolfedle",
     "pos": "n",
     "notes": null,
     "definition": "tonefall 1 målet.",
     "examples": [],
-    "full_entry": "maolfedle. (n): tonefall 1 målet."
+    "full_entry": "maolfedle (n): tonefall 1 målet."
   },
   {
     "word": "maota te",
@@ -17787,12 +17767,12 @@
     "full_entry": "maotera (v): s.s. «maota te». mara, fl."
   },
   {
-    "word": "av merr",
+    "word": "mara",
     "pos": "f",
     "notes": null,
-    "definition": "",
+    "definition": "fl. av merr",
     "examples": [],
-    "full_entry": "av merr (f): "
+    "full_entry": "mara (f): fl. av merr"
   },
   {
     "word": "marabytar",
@@ -17994,12 +17974,12 @@
     "full_entry": "mealdra (adj): middelaldra, person i 40-50-åri. medno, dat. fl."
   },
   {
-    "word": "av morgon",
+    "word": "medno",
     "pos": "m",
     "notes": null,
-    "definition": "",
+    "definition": "dat.fl. av morgon, m.",
     "examples": [],
-    "full_entry": "av morgon (m): "
+    "full_entry": "medno (m): dat.fl. av morgon, m."
   },
   {
     "word": "medrag",
@@ -18240,12 +18220,12 @@
     "full_entry": "mingra (-a) (v): pirka, «han sat berre o mmgra me graut'n»."
   },
   {
-    "word": "minn1gu",
+    "word": "minnlgu",
     "pos": "adj",
     "notes": null,
     "definition": "som har har godt minne.",
     "examples": [],
-    "full_entry": "minn1gu (adj): som har har godt minne."
+    "full_entry": "minnlgu (adj): som har har godt minne."
   },
   {
     "word": "misminnast (-test)",
@@ -19232,22 +19212,12 @@
     "full_entry": "neiste (m): gneiste. neka (-te), V. gni."
   },
   {
-    "word": "nekabrø",
+    "word": "nékabrø",
     "pos": "n",
     "notes": null,
-    "definition": "",
+    "definition": "særleg fint flatbrød som bakstedeiene nekar eit slags røre på, m.a. istemjølk. Sjå «kròtakling».",
     "examples": [],
-    "full_entry": "nekabrø (n): "
-  },
-  {
-    "word": "særleg fint flatbrød som bakstedeiene nekar eit slags røre på",
-    "pos": "m",
-    "notes": null,
-    "definition": " a. istemjølk. Sjå «krotakling».",
-    "examples": [
-      "krotakling"
-    ],
-    "full_entry": "særleg fint flatbrød som bakstedeiene nekar eit slags røre på (m):  a. istemjølk. Sjå «krotakling»."
+    "full_entry": "nékabrø (n): særleg fint flatbrød som bakstedeiene nekar eit slags røre på, m.a. istemjølk. Sjå «kròtakling»."
   },
   {
     "word": "nera",
@@ -19949,14 +19919,14 @@
     "full_entry": "røv (m): fabeldyr. I fall løa var tom for høy av års avling kring olsok kom «olsokkurøven» og skeit på tufti."
   },
   {
-    "word": "61st",
+    "word": "ólst",
     "pos": "v",
     "notes": null,
     "definition": "vaks opp, «dan ti eg ólst» = den tidi eg vaks opp.",
     "examples": [
       "dan ti eg ólst"
     ],
-    "full_entry": "61st (v): vaks opp, «dan ti eg ólst» = den tidi eg vaks opp."
+    "full_entry": "ólst (v): vaks opp, «dan ti eg ólst» = den tidi eg vaks opp."
   },
   {
     "word": "omselda",
@@ -20615,11 +20585,11 @@
     "word": "prest'n",
     "pos": "m",
     "notes": "b.f.",
-    "definition": "bakrullen på vevre1en. J mf. «klokkar'n».",
+    "definition": "bakrullen på vevreien. Jmf. «klokkar'n».",
     "examples": [
       "klokkar'n"
     ],
-    "full_entry": "prest'n (m): bakrullen på vevre1en. J mf. «klokkar'n»."
+    "full_entry": "prest'n (m): bakrullen på vevreien. Jmf. «klokkar'n»."
   },
   {
     "word": "prikkevera (tr.på 3 st.),(-te)",
@@ -21076,12 +21046,12 @@
     "full_entry": "raokje (m): sputt."
   },
   {
-    "word": "raom.",
+    "word": "raom",
     "pos": "n",
     "notes": null,
     "definition": "slump, aug-nemål.",
     "examples": [],
-    "full_entry": "raom. (n): slump, aug-nemål."
+    "full_entry": "raom (n): slump, aug-nemål."
   },
   {
     "word": "raomu",
@@ -21780,12 +21750,12 @@
     "full_entry": "ripa (f): rispe."
   },
   {
-    "word": "ris.",
+    "word": "ris",
     "pos": "n",
     "notes": null,
     "definition": "leite, bar, bakkekam.",
     "examples": [],
-    "full_entry": "ris. (n): leite, bar, bakkekam."
+    "full_entry": "ris (n): leite, bar, bakkekam."
   },
   {
     "word": "ris",
@@ -21860,17 +21830,9 @@
     "word": "ritlekaggje",
     "pos": "m",
     "notes": null,
-    "definition": "",
+    "definition": "ein som ritlar, f. «ritlekjidna».",
     "examples": [],
-    "full_entry": "ritlekaggje (m): "
-  },
-  {
-    "word": "ein som ritlar",
-    "pos": "f",
-    "notes": null,
-    "definition": "»ritlekjidna».",
-    "examples": [],
-    "full_entry": "ein som ritlar (f): »ritlekjidna»."
+    "full_entry": "ritlekaggje (m): ein som ritlar, f. «ritlekjidna»."
   },
   {
     "word": "riva seg",
@@ -24124,12 +24086,12 @@
     "full_entry": "skjengja (-a) (v): s.s. <<stjodna 2». Evanger. I.S."
   },
   {
-    "word": "skjentil.",
+    "word": "skjentil",
     "pos": "n",
     "notes": null,
     "definition": "utvends bordkledning på hus.",
     "examples": [],
-    "full_entry": "skjentil. (n): utvends bordkledning på hus."
+    "full_entry": "skjentil (n): utvends bordkledning på hus."
   },
   {
     "word": "skjeppa",
@@ -25566,12 +25528,12 @@
     "full_entry": "slysn (f): uheppa, «datta va ei slysn»."
   },
   {
-    "word": "slæskoddu.",
+    "word": "slæskoddu",
     "pos": "adj",
     "notes": null,
     "definition": "ha ukvasse sko, om hest på hålkeføre.",
     "examples": [],
-    "full_entry": "slæskoddu. (adj): ha ukvasse sko, om hest på hålkeføre."
+    "full_entry": "slæskoddu (adj): ha ukvasse sko, om hest på hålkeføre."
   },
   {
     "word": "slæu",
@@ -26194,14 +26156,14 @@
     "full_entry": "snuggjen (adj): småsint, litt harm."
   },
   {
-    "word": "snupt.",
+    "word": "snupt",
     "pos": "adv",
     "notes": null,
     "definition": "heilt, radt, «da va snupt so eg kulsa», sa mannen, han gjorde rang eid.",
     "examples": [
       "da va snupt so eg kulsa"
     ],
-    "full_entry": "snupt. (adv): heilt, radt, «da va snupt so eg kulsa», sa mannen, han gjorde rang eid."
+    "full_entry": "snupt (adv): heilt, radt, «da va snupt so eg kulsa», sa mannen, han gjorde rang eid."
   },
   {
     "word": "snurkla (-a)",
@@ -28202,14 +28164,14 @@
     "full_entry": "sulna (-a) (v): svimra, verta øren,høgdeskrekk."
   },
   {
-    "word": "sund",
+    "word": "sùnd",
     "pos": "n",
     "notes": null,
-    "definition": "1. trongt farvatn. 2. meir eller mindre trongt klipe mellom to haugar. sundagsettemiddagskniv, m. særs fin kniv. Ogso «sundagsettemiddagsbrok» o. s. v.",
+    "definition": "1. trongt farvatn. 2. meir eller mindre trongt klipe mellom to haugar.",
     "examples": [
       "sundagsettemiddagsbrok"
     ],
-    "full_entry": "sund (n): 1. trongt farvatn. 2. meir eller mindre trongt klipe mellom to haugar. sundagsettemiddagskniv, m. særs fin kniv. Ogso «sundagsettemiddagsbrok» o. s. v."
+    "full_entry": "sùnd (n): 1. trongt farvatn. 2. meir eller mindre trongt klipe mellom to haugar."
   },
   {
     "word": "supanesoppa",
@@ -28278,20 +28240,20 @@
     "full_entry": "sva (-dde) (v): sevjestrøyming i tre."
   },
   {
-    "word": "svae",
+    "word": "svaé",
     "pos": "m",
     "notes": "lang a",
-    "definition": "",
+    "definition": "sevje.",
     "examples": [],
-    "full_entry": "svae (m): "
+    "full_entry": "svaé (m): sevje."
   },
   {
-    "word": "sevje svaldæmdu",
+    "word": "svaldæmdu",
     "pos": "adj",
     "notes": null,
     "definition": "myrk andletsfarge, myrkleitt.",
     "examples": [],
-    "full_entry": "sevje svaldæmdu (adj): myrk andletsfarge, myrkleitt."
+    "full_entry": "svaldæmdu (adj): myrk andletsfarge, myrkleitt."
   },
   {
     "word": "svangu",
@@ -28468,14 +28430,14 @@
     "full_entry": "svimling (m): skjellsord. Eig. er det giftig raigras av slekti Lolium. A.L."
   },
   {
-    "word": "svinabó16",
+    "word": "svinabóló",
     "pos": "f",
     "notes": "b.f.",
     "definition": "sjå «koppa».",
     "examples": [
       "koppa"
     ],
-    "full_entry": "svinabó16 (f): sjå «koppa»."
+    "full_entry": "svinabóló (f): sjå «koppa»."
   },
   {
     "word": "svinta seg",
@@ -28786,14 +28748,14 @@
     "full_entry": "søkkjemyr (f): blaut myr som er nærast botnlaus."
   },
   {
-    "word": "søkn.",
+    "word": "søkn",
     "pos": "f",
     "notes": null,
     "definition": "vyrka, kvardag, «både helg o søkn», = både helg og vyrka.",
     "examples": [
       "både helg o søkn"
     ],
-    "full_entry": "søkn. (f): vyrka, kvardag, «både helg o søkn», = både helg og vyrka."
+    "full_entry": "søkn (f): vyrka, kvardag, «både helg o søkn», = både helg og vyrka."
   },
   {
     "word": "søtasoppa",
@@ -29855,14 +29817,14 @@
     "full_entry": "totalsfolk (n): fråhaldsfolk. Sameleis totalslag, totalsbrudlaup o.s.v."
   },
   {
-    "word": "tóvfjøl.",
+    "word": "tóvfjøl",
     "pos": "f",
     "notes": null,
     "definition": "sjå «tuffjøl».",
     "examples": [
       "tuffjøl"
     ],
-    "full_entry": "tóvfjøl. (f): sjå «tuffjøl»."
+    "full_entry": "tóvfjøl (f): sjå «tuffjøl»."
   },
   {
     "word": "tóvna (-a)",
@@ -31808,14 +31770,14 @@
     "full_entry": "uskulda (adv): fri, har gjort sitt, «no e du uskulda» = no har du gjort ditt."
   },
   {
-    "word": "uspart.",
+    "word": "uspart",
     "pos": "adv",
     "notes": null,
     "definition": "fritt fyre, vel unt, «du mao berre eta, da e uspart».",
     "examples": [
       "du mao berre eta, da e uspart"
     ],
-    "full_entry": "uspart. (adv): fritt fyre, vel unt, «du mao berre eta, da e uspart»."
+    "full_entry": "uspart (adv): fritt fyre, vel unt, «du mao berre eta, da e uspart»."
   },
   {
     "word": "ustedla",
@@ -34007,8 +33969,8 @@
     "word": "øyrnastyng",
     "pos": "m",
     "notes": null,
-    "definition": "eit heller stort, flygande insekt, med lang bakkropp (Libellula). Desse har gjeve økonomisk stønad til baki: VOSS SPAREBANK VOSS FOLKEMUSEUM VOSS MÅLLAG VOSS KOMMUNE SAMVIRKEFONDET HALLDOR 0. OPEDALS FOND FOR NORSK MÅLREISING OG MÅLDYRKING GJENSIDIGE VEST Mi beste takk til allel Eirik Røthe (NB1r Depotbiblioteket liIll11111111111111111 95sd 03 084 ISBN 82-993299-0-6 9 788299 329903 .",
+    "definition": "eit heller stort, flygande insekt, med lang bakkropp (Libellula).",
     "examples": [],
-    "full_entry": "øyrnastyng (m): eit heller stort, flygande insekt, med lang bakkropp (Libellula). Desse har gjeve økonomisk stønad til baki: VOSS SPAREBANK VOSS FOLKEMUSEUM VOSS MÅLLAG VOSS KOMMUNE SAMVIRKEFONDET HALLDOR 0. OPEDALS FOND FOR NORSK MÅLREISING OG MÅLDYRKING GJENSIDIGE VEST Mi beste takk til allel Eirik Røthe (NB1r Depotbiblioteket liIll11111111111111111 95sd 03 084 ISBN 82-993299-0-6 9 788299 329903 ."
+    "full_entry": "øyrnastyng (m): eit heller stort, flygande insekt, med lang bakkropp (Libellula)."
   }
 ]

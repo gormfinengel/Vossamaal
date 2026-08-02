@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment — API key must never be committed
+.env
+
+# Generated outputs — regenerate with embed.py / pipeline
+embeddings.npy
+entries_index.json
+
+# Editor
+.vscode/
+.DS_Store

@@ -178,6 +178,16 @@ def parse_entry(text: str) -> dict | None:
     if not word:
         return None
 
+    # ── Word-field OCR cleanup ────────────────────────────────────────────────
+    # Strip stray trailing punctuation (period/comma left by line-break OCR)
+    word = word.rstrip('.,')
+    # Digit substitutions: in Vossamål words there are no digits — only OCR artifacts.
+    #   6  →  ó   (most common; e.g. 61st → ólst, bó16 → bóló)
+    #   1  →  l   (lowercase L misread as digit one)
+    word = word.replace('6', 'ó').replace('1', 'l')
+    if not word:
+        return None
+
     # Reject words that are clearly definition text rather than headwords.
     # This check runs AFTER note extraction so entries whose note contains
     # '. ' (e.g. "dauadrepe (tr. på 1 og 3 st.)") are NOT wrongly rejected.

@@ -1,0 +1,130 @@
+{
+  "corrections": [
+    {
+      "word": "fant",
+      "action": "update",
+      "updates": {
+        "definition": "omrekande kar, f. \u00abfenta\u00bb."
+      },
+      "reason": "Definition was split at ', f.' which parser treated as a new POS entry"
+    },
+    {
+      "word": "omrekande kar",
+      "action": "delete",
+      "reason": "Was the definition of 'fant', incorrectly split out as a separate headword"
+    },
+    {
+      "word": "klurku",
+      "action": "update",
+      "updates": {
+        "word": "kl\u00f9rk\u00f9",
+        "definition": "duglaus kar, f. \u00abkl\u00f9rka\u00bb."
+      },
+      "reason": "OCR dropped grave accents; definition split at ', f.'"
+    },
+    {
+      "word": "duglaus kar",
+      "action": "delete",
+      "reason": "Was the definition of 'kl\u00f9rk\u00f9', incorrectly split out as a separate headword"
+    },
+    {
+      "word": "av merr",
+      "action": "update",
+      "updates": {
+        "word": "mara",
+        "pos": "f",
+        "definition": "fl. av merr"
+      },
+      "reason": "Parser split 'mara, fl. av merr f.' at the POS 'f'; 'mara' did not exist separately"
+    },
+    {
+      "word": "av morgon",
+      "action": "update",
+      "updates": {
+        "word": "medno",
+        "pos": "m",
+        "definition": "dat.fl. av morgon, m."
+      },
+      "reason": "Parser split 'medno, dat.fl. av morgon, m.' — correct headword is medno"
+    },
+    {
+      "word": "nekabrø",
+      "action": "update",
+      "updates": {
+        "word": "n\u00e9kabr\u00f8",
+        "definition": "s\u00e6rleg fint flatbr\u00f8d som bakstedeiene nekar eit slags r\u00f8re p\u00e5, m.a. istemjølk. Sj\u00e5 \u00abkr\u00f2takling\u00bb."
+      },
+      "reason": "OCR dropped accent on word; definition was split into next entry"
+    },
+    {
+      "word": "s\u00e6rleg fint flatbr\u00f8d som bakstedeiene nekar eit slags r\u00f8re p\u00e5",
+      "action": "delete",
+      "reason": "Was the definition of 'n\u00e9kabr\u00f8', incorrectly split out as a separate headword"
+    },
+    {
+      "word": "ritlekaggje",
+      "action": "update",
+      "updates": {
+        "definition": "ein som ritlar, f. \u00abritlekjidna\u00bb."
+      },
+      "reason": "Definition was split at ', f.'"
+    },
+    {
+      "word": "ein som ritlar",
+      "action": "delete",
+      "reason": "Was the definition of 'ritlekaggje', incorrectly split out as a separate headword"
+    },
+    {
+      "word": "svae",
+      "action": "update",
+      "updates": {
+        "word": "sva\u00e9",
+        "notes": "lang a",
+        "definition": "sevje."
+      },
+      "reason": "OCR dropped accent; notes (lang a) not captured; definition split into next entry"
+    },
+    {
+      "word": "sevje svaldæmdu",
+      "action": "update",
+      "updates": {
+        "word": "svaldæmdu"
+      },
+      "reason": "Parser prepended 'sevje' (the definition of svaé) to this headword. svaldæmdu is its own word."
+    },
+    {
+      "word": "ljosdæmdu",
+      "action": "update",
+      "updates": {
+        "word": "ljosæmdù",
+        "definition": "som har ljos andletsfarge."
+      },
+      "reason": "OCR inserted spurious 'd', dropped grave accent on final u; definition was cut off"
+    },
+    {
+      "word": "prest'n",
+      "action": "update",
+      "updates": {
+        "definition": "bakrullen på vevreien. Jmf. «klokkar'n»."
+      },
+      "reason": "OCR read 'i' as '1' in vevreien; also 'J mf.' → 'Jmf.'"
+    },
+    {
+      "word": "sund",
+      "action": "update",
+      "updates": {
+        "word": "sùnd",
+        "definition": "1. trongt farvatn. 2. meir eller mindre trongt klipe mellom to haugar."
+      },
+      "reason": "OCR dropped grave accent; definition contained packed entry 'sundagsettemiddagskniv'"
+    },
+    {
+      "word": "øyrnastyng",
+      "action": "update",
+      "updates": {
+        "definition": "eit heller stort, flygande insekt, med lang bakkropp (Libellula)."
+      },
+      "reason": "Definition contained OCR'd back-cover text (sponsors, ISBN, barcode)"
+    }
+  ]
+}
