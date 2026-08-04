@@ -7,9 +7,8 @@ __pycache__/
 # Environment — API key must never be committed
 .env
 
-# Generated outputs — regenerate with embed.py / pipeline
-embeddings.npy
-entries_index.json
+# Generated outputs — committed so other machines don't need to re-run embed.py / enrich.py
+# embeddings.npy and entries_index.json are ~24 MB combined, within GitHub's 100 MB limit
 
 # Editor
 .vscode/

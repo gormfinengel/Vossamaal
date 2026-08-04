@@ -35,6 +35,7 @@ load_dotenv()
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 JSONL_PATH       = Path("vossamaal.jsonl")
+ENRICHED_PATH    = Path("enriched.json")
 EMBEDDINGS_PATH  = Path("embeddings.npy")
 ENTRIES_IDX_PATH = Path("entries_index.json")
 EMBED_MODEL      = "text-embedding-3-small"
@@ -46,6 +47,11 @@ entries: list[dict] = [
     for line in JSONL_PATH.read_text(encoding="utf-8").splitlines()
 ]
 words: list[str] = [e["word"] for e in entries]
+
+# AI-generated context (never shown to users, used for richer LLM answers)
+_enriched: dict[str, dict] = {}
+if ENRICHED_PATH.exists():
+    _enriched = json.loads(ENRICHED_PATH.read_text(encoding="utf-8"))
 
 # ── Definition vocabulary index (for fuzzy definition search) ─────────────────
 # Maps every unique word in definitions to the list of entry indices that contain it.
@@ -278,6 +284,10 @@ def _format_context(results: list[dict]) -> str:
             line += f"  [{e['notes']}]"
         if e.get("examples"):
             line += "  Eksempel: " + " / ".join(f"«{x}»" for x in e["examples"])
+        # Append AI context if available — not shown to users, but helps the LLM answer better
+        ctx = _enriched.get(e["word"], {}).get("context", "")
+        if ctx:
+            line += f"\n  (kontekst: {ctx})"
         lines.append(line)
     return "\n".join(lines)
 
