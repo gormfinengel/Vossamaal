@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vossamål Ordbokadministrasjon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .login-box, .admin-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        input, textarea, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        button.secondary {
+            background: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        button.danger {
+            background: #dc3545;
+        }
+        
+        button.danger:hover {
+            background: #c82333;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .entries-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .entry-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .entry-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .entry-item.selected {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+        }
+        
+        .entry-word {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .entry-pos {
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .entry-def {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .editor {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .editor.active {
+            display: block;
+        }
+        
+        .editor h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .examples-list {
+            margin-bottom: 15px;
+        }
+        
+        .example-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .example-item input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .example-item button {
+            width: auto;
+            padding: 12px 20px;
+            margin-bottom: 0;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .button-group button {
+            flex: 1;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .pagination button {
+            width: auto;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-box">
+        <h1>🏔️ Vossamål Admin</h1>
+        <p class="subtitle">Logg inn for å redigere ordboka</p>
+        <div id="loginError" class="error hidden"></div>
+        <input type="password" id="apiKeyInput" placeholder="Admin API-nøkkel" autocomplete="off">
+        <button onclick="login()">Logg inn</button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="container hidden">
+        <div class="admin-panel">
+            <div class="header">
+                <div>
+                    <h1>📚 Vossamål Ordbokadministrasjon</h1>
+                    <p class="subtitle"><span id="totalEntries">0</span> oppføringar totalt</p>
+                </div>
+                <button onclick="logout()" class="secondary" style="width: auto; padding: 12px 24px;">Logg ut</button>
+            </div>
+
+            <div id="message" class="hidden"></div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Søk etter ord..." oninput="searchEntries()">
+            </div>
+
+            <div class="entries-list" id="entriesList">
+                <!-- Entries will be loaded here -->
+            </div>
+
+            <div class="pagination">
+                <button onclick="previousPage()" id="prevBtn" class="secondary">← Førre</button>
+                <span id="pageInfo" style="align-self: center; padding: 0 20px;"></span>
+                <button onclick="nextPage()" id="nextBtn" class="secondary">Neste →</button>
+            </div>
+
+            <button onclick="showNewEntryForm()" style="margin-top: 20px;">+ Ny oppføring</button>
+
+            <!-- Editor -->
+            <div id="editor" class="editor">
+                <h2 id="editorTitle">Rediger oppføring</h2>
+                
+                <label>Ord:</label>
+                <input type="text" id="editWord" placeholder="Ord">
+                
+                <label>Ordklasse:</label>
+                <select id="editPos">
+                    <option value="m">m (maskulin)</option>
+                    <option value="f">f (feminin)</option>
+                    <option value="n">n (nøytrum)</option>
+                    <option value="v">v (verb)</option>
+                    <option value="adj">adj (adjektiv)</option>
+                    <option value="adv">adv (adverb)</option>
+                    <option value="ordlag">ordlag (fast uttrykk)</option>
+                    <option value="pron">pron (pronomen)</option>
+                    <option value="tal">tal (tal)</option>
+                    <option value="tidsadv">tidsadv (tidsadverb)</option>
+                    <option value="ub.pron">ub.pron (ubestemt pronomen)</option>
+                </select>
+                
+                <label>Definisjon:</label>
+                <textarea id="editDefinition" placeholder="Definisjon av ordet"></textarea>
+                
+                <label>Merknader (valfritt):</label>
+                <input type="text" id="editNotes" placeholder="T.d. 'tr.på 1 og 3 st.' eller 'lang a'">
+                
+                <label>Døme:</label>
+                <div id="examplesList" class="examples-list"></div>
+                <button onclick="addExample()" class="secondary">+ Legg til døme</button>
+                
+                <div class="button-group">
+                    <button onclick="saveEntry()">💾 Lagre endringar</button>
+                    <button onclick="cancelEdit()" class="secondary">Avbryt</button>
+                    <button onclick="deleteEntry()" class="danger" id="deleteBtn">🗑️ Slett</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiKey = '';
+        let entries = [];
+        let currentEntry = null;
+        let currentPage = 0;
+        let pageSize = 50;
+        let searchQuery = '';
+
+        function login() {
+            apiKey = document.getElementById('apiKeyInput').value.trim();
+            if (!apiKey) {
+                showError('loginError', 'Skriv inn API-nøkkelen');
+                return;
+            }
+
+            // Test the API key by fetching entries
+            fetch('http://localhost:8000/admin/entries?limit=1', {
+                headers: { 'X-API-Key': apiKey }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Ugyldig API-nøkkel');
+                return response.json();
+            })
+            .then(() => {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                loadEntries();
+            })
+            .catch(err => {
+                showError('loginError', 'Ugyldig API-nøkkel. Prøv igjen.');
+            });
+        }
+
+        function logout() {
+            apiKey = '';
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('apiKeyInput').value = '';
+        }
+
+        function loadEntries() {
+            const skip = currentPage * pageSize;
+            fetch(`http://localhost:8000/admin/entries?skip=${skip}&limit=${pageSize}`, {
+                headers: { 'X-API-Key': apiKey }
+            })
+            .then(response => response.json())
+            .then(data => {
+                entries = data.entries;
+                document.getElementById('totalEntries').textContent = data.total;
+                updatePageInfo(data.total);
+                renderEntries();
+            })
+            .catch(err => showMessage('Kunne ikkje laste oppføringar: ' + err.message, 'error'));
+        }
+
+        function updatePageInfo(total) {
+            const start = currentPage * pageSize + 1;
+            const end = Math.min((currentPage + 1) * pageSize, total);
+            document.getElementById('pageInfo').textContent = `${start}-${end} av ${total}`;
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = end >= total;
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                loadEntries();
+            }
+        }
+
+        function nextPage() {
+            currentPage++;
+            loadEntries();
+        }
+
+        function renderEntries() {
+            const list = document.getElementById('entriesList');
+            const filtered = searchQuery 
+                ? entries.filter(e => 
+                    e.word.toLowerCase().includes(searchQuery) || 
+                    e.definition.toLowerCase().includes(searchQuery))
+                : entries;
+
+            list.innerHTML = filtered.map(entry => `
+                <div class="entry-item" onclick='selectEntry(${JSON.stringify(entry)})'>
+                    <div class="entry-word">${entry.word}</div>
+                    <span class="entry-pos">${entry.pos}</span>
+                    <div class="entry-def">${entry.definition.substring(0, 150)}${entry.definition.length > 150 ? '...' : ''}</div>
+                </div>
+            `).join('');
+        }
+
+        function searchEntries() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            renderEntries();
+        }
+
+        function selectEntry(entry) {
+            currentEntry = entry;
+            document.getElementById('editorTitle').textContent = `Rediger: ${entry.word}`;
+            document.getElementById('editWord').value = entry.word;
+            document.getElementById('editPos').value = entry.pos;
+            document.getElementById('editDefinition').value = entry.definition;
+            document.getElementById('editNotes').value = entry.notes || '';
+            
+            const examplesList = document.getElementById('examplesList');
+            examplesList.innerHTML = '';
+            (entry.examples || []).forEach((ex, i) => addExampleField(ex, i));
+            
+            document.getElementById('deleteBtn').style.display = 'block';
+            document.getElementById('editor').classList.add('active');
+            
+            // Highlight selected
+            document.querySelectorAll('.entry-item').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function showNewEntryForm() {
+            currentEntry = null;
+            document.getElementById('editorTitle').textContent = 'Ny oppføring';
+            document.getElementById('editWord').value = '';
+            document.getElementById('editPos').value = 'm';
+            document.getElementById('editDefinition').value = '';
+            document.getElementById('editNotes').value = '';
+            document.getElementById('examplesList').innerHTML = '';
+            document.getElementById('deleteBtn').style.display = 'none';
+            document.getElementById('editor').classList.add('active');
+        }
+
+        function addExample() {
+            addExampleField('', Date.now());
+        }
+
+        function addExampleField(value = '', id) {
+            const examplesList = document.getElementById('examplesList');
+            const div = document.createElement('div');
+            div.className = 'example-item';
+            div.innerHTML = `
+                <input type="text" value="${value}" placeholder="Døme på bruk" data-example="${id}">
+                <button onclick="this.parentElement.remove()" class="danger">×</button>
+            `;
+            examplesList.appendChild(div);
+        }
+
+        function getExamples() {
+            return Array.from(document.querySelectorAll('[data-example]'))
+                .map(input => input.value.trim())
+                .filter(v => v);
+        }
+
+        function saveEntry() {
+            const word = document.getElementById('editWord').value.trim();
+            const pos = document.getElementById('editPos').value;
+            const definition = document.getElementById('editDefinition').value.trim();
+            const notes = document.getElementById('editNotes').value.trim() || null;
+            const examples = getExamples();
+
+            if (!word || !definition) {
+                showMessage('Ord og definisjon må fyllast ut', 'error');
+                return;
+            }
+
+            const data = { word, pos, definition, notes, examples };
+            const isNew = !currentEntry;
+            const url = isNew 
+                ? 'http://localhost:8000/admin/entries'
+                : `http://localhost:8000/admin/entries/${currentEntry.word}`;
+            const method = isNew ? 'POST' : 'PUT';
+
+            fetch(url, {
+                method,
+                headers: {
+                    'X-API-Key': apiKey,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Kunne ikkje lagre');
+                return response.json();
+            })
+            .then(() => {
+                showMessage(`Oppføringa "${word}" vart ${isNew ? 'oppretta' : 'oppdatert'}!`, 'success');
+                loadEntries();
+                cancelEdit();
+            })
+            .catch(err => showMessage('Feil: ' + err.message, 'error'));
+        }
+
+        function deleteEntry() {
+            if (!currentEntry) return;
+            if (!confirm(`Er du sikker på at du vil slette "${currentEntry.word}"?`)) return;
+
+            fetch(`http://localhost:8000/admin/entries/${currentEntry.word}`, {
+                method: 'DELETE',
+                headers: { 'X-API-Key': apiKey }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Kunne ikkje slette');
+                return response.json();
+            })
+            .then(() => {
+                showMessage(`Oppføringa "${currentEntry.word}" vart sletta`, 'success');
+                loadEntries();
+                cancelEdit();
+            })
+            .catch(err => showMessage('Feil: ' + err.message, 'error'));
+        }
+
+        function cancelEdit() {
+            document.getElementById('editor').classList.remove('active');
+            currentEntry = null;
+        }
+
+        function showMessage(msg, type) {
+            const el = document.getElementById('message');
+            el.textContent = msg;
+            el.className = type;
+            setTimeout(() => el.className = 'hidden', 5000);
+        }
+
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        // Allow Enter key to login
+        document.getElementById('apiKeyInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>

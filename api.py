@@ -24,14 +24,25 @@ from typing import Optional
 
 import numpy as np
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, FileResponse
 from openai import OpenAI
 from pydantic import BaseModel
 from rapidfuzz import fuzz, process
 
 load_dotenv()
+
+# ── Admin authentication ───────────────────────────────────────────────────────
+ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "")  # Set in .env file
+
+def verify_admin(x_api_key: str = Header(None)) -> bool:
+    """Require X-API-Key header matching ADMIN_API_KEY."""
+    if not ADMIN_API_KEY:
+        raise HTTPException(status_code=500, detail="Admin API key not configured")
+    if x_api_key != ADMIN_API_KEY:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    return True
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 JSONL_PATH       = Path("vossamaal.jsonl")
@@ -79,26 +90,54 @@ def _get_client() -> OpenAI:
         client = OpenAI()
     return client
 
+
+def _reload_data():
+    """Reload all dictionary data from disk after editing entries."""
+    global entries, words, _def_word_to_idxs, _def_vocab, _word_to_idx, _enriched
+    
+    # Reload entries
+    entries = [
+        json.loads(line)
+        for line in JSONL_PATH.read_text(encoding="utf-8").splitlines()
+    ]
+    words = [e["word"] for e in entries]
+    
+    # Rebuild vocabulary index
+    _def_word_to_idxs = {}
+    for _i, _e in enumerate(entries):
+        for _w in re.findall(r'\b\w+\b', _e["definition"].lower()):
+            if len(_w) >= 3:
+                _def_word_to_idxs.setdefault(_w, []).append(_i)
+    _def_vocab = list(_def_word_to_idxs.keys())
+    _word_to_idx = {e["word"]: i for i, e in enumerate(entries)}
+    
+    # Reload enriched data
+    if ENRICHED_PATH.exists():
+        _enriched = json.loads(ENRICHED_PATH.read_text(encoding="utf-8"))
+    else:
+        _enriched = {}
+
+
 # ── System prompt ─────────────────────────────────────────────────────────────
-SYSTEM_PROMPT = """You are an expert on Vossamål, the traditional dialect of Voss in western Norway.
-You help users understand words and phrases from the Vossamål dialect dictionary.
+SYSTEM_PROMPT = """Du er ein ekspert på vossamål, den tradisjonelle dialekten frå Voss i Vestland.
+Du hjelper brukarar med å forstå ord og uttrykk frå vossamålsordboka.
 
-When answering:
-- Explain the meaning clearly in Norwegian (bokmål) or English depending on the question language
-- State the grammatical category (noun, verb, adjective, ordlag/phrase, etc.)
-- Quote any example phrases from the dictionary entries you were given
-- If the user asks about a concept ("how do you say X?"), use the closest matching entry
-- Base your answers strictly on the dictionary entries provided — do not invent meanings
+Når du svarar:
+- Forklar tyding klårt på norsk (bokmål eller nynorsk)
+- Oppgje ordklasse (substantiv, verb, adjektiv, ordlag/fast uttrykk, osb.)
+- Siter døme frå ordbokinngangane du fekk
+- Dersom brukaren spør om eit omgrep ("korleis seier ein X?"), bruk næraste treff
+- Baser svara dine strengt på ordbokinngangane som er gjevne — ikkje finn på tydingar
 
-If the question is not directly about Vossamål words, briefly answer if you know, then redirect:
-suggest asking about Vossamål words and highlight one relevant or interesting word from the
-provided dictionary entries that connects to the topic of the question.
+Dersom spørsmålet ikkje direkte gjeld vossamålsord, svar kort om du veit, og omdirriger:
+føreslå å spørje om vossamålsord og framhev eit relevant eller interessant ord frå ordboka
+som har samanheng med temaet i spørsmålet.
 
-Dictionary abbreviations used:
-  m.      = masculine noun    f.     = feminine noun    n.   = neuter noun
-  v.      = verb              adj.   = adjective         adv. = adverb
-  ordlag  = fixed phrase      pron.  = pronoun           tal  = numeral
-  tidsadv = time adverb       ub.pron = indefinite pronoun
+Forkortingar som blir brukte i ordboka:
+  m.      = maskulint substantiv    f.     = feminint substantiv    n.   = nøytralt substantiv
+  v.      = verb                     adj.   = adjektiv                adv. = adverb
+  ordlag  = fast uttrykk             pron.  = pronomen                tal  = tal
+  tidsadv = tidsadverb               ub.pron = ubestemt pronomen
 """
 
 
@@ -318,7 +357,21 @@ class AskResponse(BaseModel):
     sources: list[dict]
 
 
+class EntryUpdate(BaseModel):
+    word: str
+    pos: str
+    definition: str
+    notes: Optional[str] = None
+    examples: list[str] = []
+
+
 # ── Endpoints ──────────────────────────────────────────────────────────────────
+
+@app.get("/admin")
+def admin_interface():
+    """Serve the admin web interface."""
+    return FileResponse("admin.html")
+
 
 @app.get("/random")
 def random_entry():
@@ -393,3 +446,116 @@ def ask_stream(req: QueryRequest):
                 yield delta
 
     return StreamingResponse(generate(), media_type="text/plain")
+
+
+# ── Admin Endpoints ────────────────────────────────────────────────────────────
+
+@app.get("/admin/entries")
+def list_entries(
+    skip: int = 0,
+    limit: int = 100,
+    _auth: bool = Depends(verify_admin)
+):
+    """List all dictionary entries (paginated)."""
+    return {
+        "total": len(entries),
+        "skip": skip,
+        "limit": limit,
+        "entries": entries[skip:skip + limit]
+    }
+
+
+@app.get("/admin/entries/{word}")
+def get_entry(word: str, _auth: bool = Depends(verify_admin)):
+    """Get a specific dictionary entry by word."""
+    idx = _word_to_idx.get(word.lower())
+    if idx is None:
+        raise HTTPException(status_code=404, detail=f"Word '{word}' not found")
+    return entries[idx]
+
+
+@app.put("/admin/entries/{word}")
+def update_entry(word: str, update: EntryUpdate, _auth: bool = Depends(verify_admin)):
+    """Update an existing dictionary entry."""
+    idx = _word_to_idx.get(word.lower())
+    if idx is None:
+        raise HTTPException(status_code=404, detail=f"Word '{word}' not found")
+    
+    # Build updated entry
+    updated_entry = {
+        "word": update.word,
+        "pos": update.pos,
+        "notes": update.notes,
+        "definition": update.definition,
+        "examples": update.examples,
+        "full_entry": f"{update.word} ({update.pos}): {update.definition}"
+    }
+    
+    # Update in-memory
+    entries[idx] = updated_entry
+    
+    # Write to file
+    JSONL_PATH.write_text(
+        "\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n",
+        encoding="utf-8"
+    )
+    
+    # Reload all data structures
+    _reload_data()
+    
+    return {"message": "Entry updated successfully", "entry": updated_entry}
+
+
+@app.post("/admin/entries")
+def create_entry(entry: EntryUpdate, _auth: bool = Depends(verify_admin)):
+    """Create a new dictionary entry."""
+    if entry.word.lower() in _word_to_idx:
+        raise HTTPException(status_code=400, detail=f"Word '{entry.word}' already exists")
+    
+    # Build new entry
+    new_entry = {
+        "word": entry.word,
+        "pos": entry.pos,
+        "notes": entry.notes,
+        "definition": entry.definition,
+        "examples": entry.examples,
+        "full_entry": f"{entry.word} ({entry.pos}): {entry.definition}"
+    }
+    
+    # Add to entries
+    entries.append(new_entry)
+    
+    # Write to file
+    JSONL_PATH.write_text(
+        "\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n",
+        encoding="utf-8"
+    )
+    
+    # Reload all data structures
+    _reload_data()
+    
+    return {"message": "Entry created successfully", "entry": new_entry}
+
+
+@app.delete("/admin/entries/{word}")
+def delete_entry(word: str, _auth: bool = Depends(verify_admin)):
+    """Delete a dictionary entry."""
+    idx = _word_to_idx.get(word.lower())
+    if idx is None:
+        raise HTTPException(status_code=404, detail=f"Word '{word}' not found")
+    
+    deleted_entry = entries[idx]
+    
+    # Remove from entries
+    entries.pop(idx)
+    
+    # Write to file
+    JSONL_PATH.write_text(
+        "\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n",
+        encoding="utf-8"
+    )
+    
+    # Reload all data structures
+    _reload_data()
+    
+    return {"message": "Entry deleted successfully", "entry": deleted_entry}
